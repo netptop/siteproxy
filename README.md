@@ -38,6 +38,7 @@ user browser +-------------->+ siteproxy      +-------> wikipedia
 
 - 推荐使用vps或者docker部署。 Cloudflare部署可能导致部分网站无法访问，因为CF的IP已经被一些网站限制访问了。
 - 推荐duckduckgo进行搜索，因为Google搜索和youtube网站都增加了防广告和机器人的机制，访问可能受限。
+- YouTube 视频通过代理只能播放约 60 秒，之后会停止。这是 YouTube 的机器人验证机制造成的限制，目前无法解除。
 
 ## 部署到 Cloudflare Pages
 1. **确保域名管理**：
