@@ -105,6 +105,11 @@ user browser +-------------->+ siteproxy      +-------> wikipedia
         server_name your-proxy.domain.name; # Replace with your actual domain
         location / {
           proxy_pass http://localhost:5006;
+          # The next four lines are needed for WebSocket
+          proxy_http_version 1.1;
+          proxy_set_header Upgrade $http_upgrade;
+          proxy_set_header Connection $http_connection;
+          proxy_read_timeout 3600s;
         }
      }
      ```

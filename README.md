@@ -109,6 +109,11 @@ user browser +-------------->+ siteproxy      +-------> wikipedia
         server_name your-proxy.domain.name; #请替换为你的实际域名
         location / {
           proxy_pass http://localhost:5006;
+          # 以下四行用于支持 WebSocket
+          proxy_http_version 1.1;
+          proxy_set_header Upgrade $http_upgrade;
+          proxy_set_header Connection $http_connection;
+          proxy_read_timeout 3600s;
         }
      }
      ```
