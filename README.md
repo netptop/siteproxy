@@ -36,6 +36,8 @@ user browser +-------------->+ siteproxy      +-------> wikipedia
 
 ## 注意事项
 
+- **请升级到 v2.7.13 或以上版本**：更早的版本可以在不知道密码的情况下读取 `token_prefix` 并使用代理。升级之后请更换 `token_prefix`，因为旧密码可能已经泄漏。
+- 默认禁止代理内网地址（如 `127.0.0.1`、`192.168.x.x`）。如确实需要，在 `config.json` 中加入 `"allow_private_network": true`（仅 Node/Docker 部署）。
 - 推荐使用vps或者docker部署。 Cloudflare部署可能导致部分网站无法访问，因为CF的IP已经被一些网站限制访问了。
 - 推荐duckduckgo进行搜索，因为Google搜索和youtube网站都增加了防广告和机器人的机制，访问可能受限。
 - YouTube 视频通过代理只能播放约 60 秒，之后会停止。这是 YouTube 的机器人验证机制造成的限制，目前无法解除。
